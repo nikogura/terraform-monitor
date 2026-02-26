@@ -20,6 +20,10 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
 # Runtime stage
 FROM gcr.io/distroless/static-debian12:nonroot
 
+LABEL org.opencontainers.image.source="https://github.com/nikogura/terraform-monitor"
+LABEL org.opencontainers.image.description="Terraform drift detection service with Prometheus metrics"
+LABEL org.opencontainers.image.licenses="MIT"
+
 COPY --from=builder /bin/terraform-monitor /terraform-monitor
 
 EXPOSE 9090
