@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terraform-monitor
+  labels:
+    app.kubernetes.io/name: terraform-monitor
+    app.kubernetes.io/component: drift-detection
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: terraform-monitor
+      app.kubernetes.io/component: drift-detection
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: terraform-monitor
+        app.kubernetes.io/component: drift-detection
+    spec:
+      serviceAccountName: terraform-monitor
+      containers:
+        - name: terraform-monitor
+          image: ghcr.io/nikogura/terraform-monitor
+          imagePullPolicy: IfNotPresent
+          args:
+            - serve
+            - --config
+            - /etc/terraform-monitor/config.yaml
+          ports:
+            - containerPort: 9090
+              name: metrics
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/terraform-monitor
+              readOnly: true
+            - name: terraform-dirs
+              mountPath: /terraform
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: terraform-monitor
+        - name: terraform-dirs
+          emptyDir: {}

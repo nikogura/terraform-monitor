@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Reference the base
+resources:
+  - ../../base
+
+# Set the namespace for your deployment
+namespace: terraform-monitor
+
+# Set the image tag to a specific version
+# Update this when publishing a new version
+images:
+  - name: ghcr.io/nikogura/terraform-monitor
+    newTag: "0.0.1"  # CHANGEME: Set to your desired version
+
+# Add common labels
+labels:
+  - pairs:
+      app.kubernetes.io/instance: example
+    includeSelectors: true
+
+# Override configmap with your config
+configMapGenerator:
+  - name: terraform-monitor
+    behavior: replace
+    files:
+      - config.yaml

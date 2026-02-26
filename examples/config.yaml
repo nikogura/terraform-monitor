@@ -1,0 +1,69 @@
+# terraform-monitor configuration example
+#
+# This file shows all available configuration options.
+# Copy and modify for your environment.
+
+# Address for the HTTP server (metrics + health checks).
+listen_addr: ":9090"
+
+# Default interval between drift checks.
+# Individual projects can override this.
+check_interval: 30m
+
+# Directory containing terraform binaries.
+# Binaries are resolved as: <bin_dir>/<distribution><version>
+# Example: /usr/local/bin/terraform1.5.7
+terraform_bin_dir: /usr/local/bin
+
+# Default terraform version when a project does not specify one.
+# If empty and no project version is set, "terraform" is used as-is.
+default_terraform_version: "1.5.7"
+
+# Default distribution (terraform or tofu).
+default_distribution: terraform
+
+# Whether terraform-monitor is allowed to download terraform binaries.
+# Not yet implemented; reserved for future use.
+download_allowed: false
+
+# Log level: debug, info, warn, error.
+log_level: info
+
+# Timeout for each terraform plan execution.
+plan_timeout: 10m
+
+# Maximum number of concurrent plan executions.
+concurrency: 2
+
+# --- Project Configuration ---
+#
+# Option A: Inline project list.
+projects:
+  - name: networking-prod
+    dir: /terraform/prod/networking
+    workspace: prod
+    terraform_version: "1.5.7"
+    # Per-project check interval override.
+    # check_interval: 15m
+    # Extra arguments passed to terraform init.
+    # init_args:
+    #   - "-backend-config=key=networking/prod.tfstate"
+    # Extra arguments passed to terraform plan.
+    # plan_args:
+    #   - "-var-file=prod.tfvars"
+    # Extra environment variables for this project.
+    # env_vars:
+    #   AWS_PROFILE: production
+
+  - name: compute-staging
+    dir: /terraform/staging/compute
+    workspace: staging
+    check_interval: 15m
+
+# --- Option B: Atlantis config mode ---
+#
+# Instead of inline projects, point at an atlantis.yaml file.
+# When set, the inline 'projects' list is ignored.
+#
+# atlantis_config_file: atlantis.yaml
+# atlantis_repo_dir: /path/to/terraform/repo

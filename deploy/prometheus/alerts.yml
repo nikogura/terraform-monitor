@@ -1,0 +1,47 @@
+groups:
+  - name: terraform-drift
+    rules:
+      - alert: TerraformDriftDetected
+        expr: terraform_drift_detected == 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Terraform drift detected in {{ $labels.project }}"
+          description: >
+            Drift detected in project {{ $labels.project }}
+            (workspace={{ $labels.workspace }}, dir={{ $labels.directory }}).
+            {{ $value }} resources affected.
+
+      - alert: TerraformPlanFailing
+        expr: terraform_plan_success == 0
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Terraform plan failing for {{ $labels.project }}"
+          description: >
+            Terraform plan has been failing for project {{ $labels.project }}
+            (workspace={{ $labels.workspace }}) for more than 15 minutes.
+
+      - alert: TerraformDriftCheckStale
+        expr: time() - terraform_drift_last_check_timestamp > 7200
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Terraform drift check stale for {{ $labels.project }}"
+          description: >
+            No drift check has completed for project {{ $labels.project }}
+            in the last 2 hours. The monitor may be stuck or misconfigured.
+
+      - alert: TerraformDriftHighResourceCount
+        expr: terraform_drift_resources > 10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High drift resource count in {{ $labels.project }}"
+          description: >
+            {{ $value }} resources have drifted in project {{ $labels.project }}.
+            This may indicate unauthorized changes or a configuration management issue.

@@ -1,0 +1,18 @@
+listen_addr: ":9090"
+check_interval: 30m
+terraform_bin_dir: /usr/local/bin
+default_terraform_version: "1.5.7"
+default_distribution: terraform
+log_level: info
+plan_timeout: 10m
+concurrency: 2
+
+projects:
+  - name: networking-prod
+    dir: /terraform/prod/networking
+    workspace: prod
+    terraform_version: "1.5.7"
+  - name: compute-staging
+    dir: /terraform/staging/compute
+    workspace: staging
+    check_interval: 15m

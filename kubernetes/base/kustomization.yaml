@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: terraform-monitor
+
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - configmap.yaml
+  - serviceaccount.yaml
+  - servicemonitor.yaml
+
+# Override image tag in overlays:
+#   kustomize edit set image ghcr.io/nikogura/terraform-monitor:0.0.1
+images:
+  - name: ghcr.io/nikogura/terraform-monitor
+    newTag: latest

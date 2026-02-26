@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+
+# Build artifacts
+*.o
+*.a
+*.so
+bin/
+dist/
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# CI/CD
+.github/
+
+# Test files
+*_test.go
+testdata/
+
+# Deploy manifests (not needed in image)
+deploy/
+kubernetes/
+examples/
+
+# Documentation
+README.md
+LICENSE
+
+# Temporary files
+*.log
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db

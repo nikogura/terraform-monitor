@@ -1,0 +1,18 @@
+# terraform-monitor configuration using atlantis.yaml as project source.
+#
+# This mode reads project definitions from an existing atlantis.yaml file,
+# extracting dir, workspace, terraform_version, and terraform_distribution
+# for each project. This avoids maintaining two project lists.
+
+listen_addr: ":9090"
+check_interval: 30m
+terraform_bin_dir: /usr/local/bin
+default_terraform_version: "1.5.7"
+default_distribution: terraform
+log_level: info
+plan_timeout: 10m
+concurrency: 2
+
+# Point at the atlantis.yaml in your terraform repo.
+atlantis_config_file: atlantis.yaml
+atlantis_repo_dir: /terraform/repo
